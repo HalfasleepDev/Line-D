@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All four kinds: additions, a deletion, modifications, and the pad method moved to the top. -->
+<lineMapping>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="3"/>
+  <line old="3" new="4" type="unchanged"/>
+  <line old="4" new="5|9"/>
+  <line old="5" new="10" type="unchanged"/>
+  <line old="6" new="11" type="modified"/>
+  <line old="7" new="13" type="unchanged"/>
+  <line old="8" new="14"/>
+  <line old="9" new="15" type="unchanged"/>
+  <line old="10" new="16" type="modified"/>
+  <line old="11" new="17" type="modified"/>
+  <line old="12" new="18" type="unchanged"/>
+  <line old="13" new="19" type="unchanged"/>
+  <line old="14" new="20"/>
+  <line old="15" new="21" type="unchanged"/>
+  <line old="16" new="22" type="unchanged"/>
+  <line old="17" new="-1" type="deleted"/>
+  <line old="18" new="23" type="unchanged"/>
+  <line old="19" new="9|5"/>
+  <line old="20" new="6" type="moved"/>
+  <line old="21" new="7" type="moved"/>
+  <line old="22" new="8" type="moved"/>
+  <line old="23" new="24" type="unchanged"/>
+</lineMapping>

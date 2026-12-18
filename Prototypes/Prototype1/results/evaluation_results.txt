@@ -1,0 +1,343 @@
+ORIGINAL DATASET (hand-made cases): ../../Dataset/original
+case                                   Total  Correct  Incorrect  Accuracy   wrong missed false
+01_identical                              11       11          0   100.00%       0      0     0
+02_addition                               12       11          1    91.67%       1      0     0
+03_deletion                               19       17          2    89.47%       0      1     1
+04_modification                           17       17          0   100.00%       0      0     0
+05_movement                               14       12          2    85.71%       2      0     0
+06_whitespace                              9        9          0   100.00%       0      0     0
+07_mixed                                  23       19          4    82.61%       3      0     1
+08_hard                                   14       13          1    92.86%       1      0     0
+09_move_and_modify                        10       10          0   100.00%       0      0     0
+10_nested_blocks                          14       14          0   100.00%       0      0     0
+11_duplicates_and_move                    20       16          4    80.00%       3      1     0
+12_allman_braces                          10       10          0   100.00%       0      0     0
+13_extract_method                         12       12          0   100.00%       0      0     0
+TOTAL                                    185      171         14    92.43%      10      2     2
+
+NEW DATASET (Reiss/Eclipse benchmark): ../../Dataset/new
+case                                   Total  Correct  Incorrect  Accuracy   wrong missed false
+ASTResolving (1->2)                       18       14          4    77.78%       1      3     0
+ArrayReference (1->2)                     12       12          0   100.00%       0      0     0
+BaseTypes (1->2)                          10       10          0   100.00%       0      0     0
+BaseTypes (1->3)                          10       10          0   100.00%       0      0     0
+BaseTypes (1->4)                          10       10          0   100.00%       0      0     0
+BaseTypes (1->5)                          10       10          0   100.00%       0      0     0
+BaseTypes (1->6)                          10       10          0   100.00%       0      0     0
+BaseTypes (1->7)                          10       10          0   100.00%       0      0     0
+BuildPathsPropertyPage (1->2)             13       11          2    84.62%       0      0     2
+CPListLabelProvider (1->2)                12       10          2    83.33%       0      0     2
+CompilationUnitDocumentProvider (1->2)      17       15          2    88.24%       1      0     1
+DeltaProcessor (1->2)                     12        9          3    75.00%       0      0     3
+DialogCustomize (1->2)                     8        8          0   100.00%       0      0     0
+DirectoryDialog (1->2)                     3        3          0   100.00%       0      0     0
+DoubleCache (1->2)                        12        2         10    16.67%       0     10     0
+FontData (1->2)                           14       10          4    71.43%       4      0     0
+GC (1->2)                                 13       13          0   100.00%       0      0     0
+GC2 (1->2)                                11       10          1    90.91%       0      0     1
+JavaCodeScanner (1->2)                    13       13          0   100.00%       0      0     0
+JavaModelManager (1->2)                    6        6          0   100.00%       0      0     0
+JavaPerspectiveFactory (1->2)              8        2          6    25.00%       6      0     0
+PluginSearchScope (1->2)                   8        3          5    37.50%       2      1     2
+RefreshLocal (1->2)                        6        4          2    66.67%       2      0     0
+ResourceCompareInput (1->2)               15       12          3    80.00%       1      0     2
+ResourceInfo (1->2)                       13       13          0   100.00%       0      0     0
+SaveManager (1->2)                         6        3          3    50.00%       1      2     0
+TabFolder (1->2)                          12        6          6    50.00%       2      2     2
+asdf (1->2)                                6        5          1    83.33%       0      0     1
+TOTAL                                    298      244         54    81.88%      20     18    16
+(VERSION 1 sanity check, each file mapped to itself: 246/248 correct; not counted above)
+(mapped in 5.5 s)
+
+SUMMARY
+Dataset                Total  Correct  Incorrect  Accuracy
+Original dataset         185      171         14    92.43%
+New dataset              298      244         54    81.88%
+Combined dataset         483      415         68    85.92%
+
+Accuracy (%) = correct mappings / ground-truth mappings evaluated x 100
+Incorrect = wrong line 30 + missed (said deleted, was not) 20 + false match (was deleted) 18
+
+MISMATCHES, original dataset:
+  02_addition old 11: expected [17], got 23
+      old : }
+      want: }
+      got : }
+  03_deletion old 10: expected [9], got -1
+      old : }
+      want: }
+      got : 
+  03_deletion old 14: expected [-1], got 9
+      old : }
+      want: (deleted)
+      got : }
+  05_movement old 9: expected [13], got 5
+      old : }
+      want: }
+      got : }
+  05_movement old 13: expected [5], got 13
+      old : }
+      want: }
+      got : }
+  07_mixed old 11: expected [17], got 12
+      old : System.out.println(row);
+      want: System.out.println((i + 1) + ". " + rows.get(i));
+      got : System.out.println("Date: " + LocalDate.now());
+  07_mixed old 17: expected [-1], got 17
+      old : System.out.println("End of report");
+      want: (deleted)
+      got : System.out.println((i + 1) + ". " + rows.get(i));
+  07_mixed old 18: expected [23], got 8
+      old : }
+      want: }
+      got : }
+  07_mixed old 22: expected [8], got 23
+      old : }
+      want: }
+      got : }
+  08_hard old 3: expected [3], got 4
+      old : String trimmed = input.trim(); int value = Integer.parseInt(trimmed);
+      want: String trimmed = input.trim();
+      got : int value = Integer.parseInt(trimmed);
+  11_duplicates_and_move old 6: expected [11], got -1
+      old : count++;
+      want: count += 1;
+      got : 
+  11_duplicates_and_move old 12: expected [17, -1], got 11
+      old : count++;
+      want: add(x);
+      got : count += 1;
+  11_duplicates_and_move old 14: expected [18], got 8
+      old : }
+      want: }
+      got : }
+  11_duplicates_and_move old 19: expected [8], got 18
+      old : }
+      want: }
+      got : }
+
+MISMATCHES, new dataset:
+  ASTResolving (1->2) old 115: expected [112], got 114
+      old : return stmt.getType().resolveBinding();
+      want: return ((VariableDeclarationStatement)declaration).getType().resolveBinding();
+      got : return ((FieldDeclaration)declaration).getType().resolveBinding();
+  ASTResolving (1->2) old 117: expected [118], got -1
+      old : } else if (parent instanceof MethodInvocation) {
+      want: case ASTNode.METHOD_INVOCATION:
+      got : 
+  ASTResolving (1->2) old 124: expected [126], got -1
+      old : } else if (parent instanceof SuperConstructorInvocation) {
+      want: case ASTNode.SUPER_CONSTRUCTOR_INVOCATION:
+      got : 
+  ASTResolving (1->2) old 130: expected [133], got -1
+      old : } else if (parent instanceof ConstructorInvocation) {
+      want: case ASTNode.CONSTRUCTOR_INVOCATION:
+      got : 
+  BuildPathsPropertyPage (1->2) old 63: expected [-1], got 53
+      old : WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_...
+      want: (deleted)
+      got : WorkbenchHelp.setHelp(parent, new DialogPageContextComputer(this, IJavaHelpContextIds.BUILD_PATH_...
+  BuildPathsPropertyPage (1->2) old 64: expected [-1], got 99
+      old : return composite;
+      want: (deleted)
+      got : return label;
+  CPListLabelProvider (1->2) old 149: expected [-1], got 174
+      old : if (!cpentry.isMissing()) {
+      want: (deleted)
+      got : if (cpentry.isMissing()) {
+  CPListLabelProvider (1->2) old 153: expected [-1], got 176
+      old : }
+      want: (deleted)
+      got : }
+  CompilationUnitDocumentProvider (1->2) old 199: expected [192], got 188
+      old : try {
+      want: try {
+      got : try {
+  CompilationUnitDocumentProvider (1->2) old 206: expected [-1], got 129
+      old : IDocument d= createCompilationUnitDocument(c);
+      want: (deleted)
+      got : IDocument document= internalGetDocument(providerKey);
+  DeltaProcessor (1->2) old 2019: expected [-1], got 2083
+      old : IJavaProject rootProject = (IJavaProject)this.roots.get(path);
+      want: (deleted)
+      got : RootInfo rootInfo = (RootInfo)this.roots.get(path);
+  DeltaProcessor (1->2) old 2023: expected [-1], got 966
+      old : }
+      want: (deleted)
+      got : }
+  DeltaProcessor (1->2) old 2028: expected [-1], got 2089
+      old : rootProject = (IJavaProject)otherProjects.next();
+      want: (deleted)
+      got : rootInfo = (RootInfo)otherProjects.next();
+  DoubleCache (1->2) old 107: expected [102], got -1
+      old : System.arraycopy(
+      want: System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 108: expected [102], got -1
+      old : keyTable,
+      want: System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 109: expected [102], got -1
+      old : 0,
+      want: System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 111: expected [102], got -1
+      old : 0,
+      want: System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 112: expected [102], got -1
+      old : elementSize);
+      want: System.arraycopy(keyTable, 0, (keyTable = new double[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 113: expected [103], got -1
+      old : System.arraycopy(
+      want: System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 114: expected [103], got -1
+      old : valueTable,
+      want: System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 115: expected [103], got -1
+      old : 0,
+      want: System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 117: expected [103], got -1
+      old : 0,
+      want: System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);
+      got : 
+  DoubleCache (1->2) old 118: expected [103], got -1
+      old : elementSize);
+      want: System.arraycopy(valueTable, 0, (valueTable = new int[elementSize * 2]), 0, elementSize);
+      got : 
+  FontData (1->1) old 104: expected [103], got 104
+      old : start= stop+1;
+      want: }
+      got : start= stop+1;
+  FontData (1->2) old 96: expected [93], got 98
+      old : String name= string.substring(start, stop);
+      want: String version1 = string.substring(start, end);
+      got : String name = string.substring(start, end);
+  FontData (1->2) old 97: expected [95], got 128
+      old : start= stop+1;
+      want: start = end + 1;
+      got : start = end + 1;
+  FontData (1->2) old 98: expected [96], got 101
+      old : stop= string.indexOf("|", start);
+      want: end = string.indexOf('|', start);
+      got : end = string.indexOf('|', start);
+  FontData (1->2) old 104: expected [110], got 120
+      old : start= stop+1;
+      want: start = end + 1;
+      got : start = end + 1;
+  GC2 (1->2) old 1747: expected [-1], got 249
+      old : OS.DisposePtr(ptr1);
+      want: (deleted)
+      got : if (stringPtr != 0) OS.DisposePtr(stringPtr);
+  JavaPerspectiveFactory (1->2) old 41: expected [43], got 54
+      old : layout.addShowViewShortcut("org.eclipse.jdt.ui.TypeHierarchy");
+      want: layout.addShowViewShortcut(JavaUI.ID_TYPE_HIERARCHY);
+      got : layout.addShowViewShortcut(IPageLayout.ID_TASK_LIST);
+  JavaPerspectiveFactory (1->2) old 44: expected [46], got 49
+      old : layout.addShowViewShortcut("org.eclipse.search.SearchResultView");
+      want: layout.addShowViewShortcut(SearchUI.SEARCH_RESULT_VIEW_ID);
+      got : layout.addShowViewShortcut(IDebugUIConstants.ID_PROCESS_VIEW);
+  JavaPerspectiveFactory (1->2) old 47: expected [49], got 55
+      old : layout.addShowViewShortcut("org.eclipse.dt.ui.ProcessView");
+      want: layout.addShowViewShortcut(IDebugUIConstants.ID_PROCESS_VIEW);
+      got : layout.addShowViewShortcut(IPageLayout.ID_RES_NAV);
+  JavaPerspectiveFactory (1->2) old 51: expected [53], got 46
+      old : layout.addShowViewShortcut("org.eclipse.ui.views.ContentOutline");
+      want: layout.addShowViewShortcut(IPageLayout.ID_OUTLINE);
+      got : layout.addShowViewShortcut(SearchUI.SEARCH_RESULT_VIEW_ID);
+  JavaPerspectiveFactory (1->2) old 52: expected [54], got 53
+      old : layout.addShowViewShortcut("org.eclipse.ui.views.TaskList");
+      want: layout.addShowViewShortcut(IPageLayout.ID_TASK_LIST);
+      got : layout.addShowViewShortcut(IPageLayout.ID_OUTLINE);
+  JavaPerspectiveFactory (1->2) old 53: expected [55], got 43
+      old : layout.addShowViewShortcut("org.eclipse.ui.views.ResourceNavigator");
+      want: layout.addShowViewShortcut(IPageLayout.ID_RES_NAV);
+      got : layout.addShowViewShortcut(JavaUI.ID_TYPE_HIERARCHY);
+  PluginSearchScope (1->2) old 69: expected [63], got 65
+      old : if (externalScope != EXTERNAL_SCOPE_NONE) {
+      want: if (externalScope == EXTERNAL_SCOPE_ALL)
+      got : else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled())
+  PluginSearchScope (1->2) old 70: expected [-1], got 83
+      old : IPluginModelBase[] extModels =
+      want: (deleted)
+      got : IPluginModelBase candidate = entries[i].getActiveModel();
+  PluginSearchScope (1->2) old 72: expected [-1], got 82
+      old : for (int i = 0; i < extModels.length; i++) {
+      want: (deleted)
+      got : for (int i = 0; i < entries.length; i++) {
+  PluginSearchScope (1->2) old 73: expected [65], got 63
+      old : if (externalScope == EXTERNAL_SCOPE_ENABLED
+      want: else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled())
+      got : if (externalScope == EXTERNAL_SCOPE_ALL)
+  PluginSearchScope (1->2) old 74: expected [65], got -1
+      old : && !extModels[i].isEnabled())
+      want: else if (externalScope == EXTERNAL_SCOPE_ENABLED && candidate.isEnabled())
+      got : 
+  RefreshLocal (1->2) old 92: expected [64], got 65
+      old : else if ("one".equalsIgnoreCase(value))
+      want: else
+      got : if ("one".equalsIgnoreCase(value))
+  RefreshLocal (1->2) old 94: expected [67], got 68
+      old : else if ("infinite".equalsIgnoreCase(value))
+      want: else
+      got : if ("infinite".equalsIgnoreCase(value))
+  ResourceCompareInput (1->2) old 83: expected [149], got 140
+      old : cc.setRightImage(CompareUIPlugin.getImage(rr));
+      want: title.append("-");
+      got : cc.setRightImage(CompareUIPlugin.getImage(fRightResource));
+  ResourceCompareInput (1->2) old 88: expected [-1], got 76
+      old : IResource ar= selection[0];
+      want: (deleted)
+      got : fAncestorResource= selection[0];
+  ResourceCompareInput (1->2) old 89: expected [-1], got 77
+      old : ancestor= getStructure(ar);
+      want: (deleted)
+      got : fAncestor= getStructure(fAncestorResource);
+  SaveManager (1->1) old 217: expected [218], got 217
+      old : Object tree = builderTrees.next();
+      want: trees.add(tree);
+      got : Object tree = builderTrees.next();
+  SaveManager (1->2) old 214: expected [160], got -1
+      old : if (namesToBuilderTrees != null) {
+      want: if (builderInfos != null) {
+      got : 
+  SaveManager (1->2) old 215: expected [161], got -1
+      old : Iterator builderTrees = namesToBuilderTrees.values().iterator();
+      want: for (Iterator it = builderInfos.values().iterator(); it.hasNext();) {
+      got : 
+  SaveManager (1->2) old 218: expected [163], got 959
+      old : trees.add(tree);
+      want: trees.add(info.getLastBuiltTree());
+      got : trees.add(current);
+  TabFolder (1->2) old 242: expected [-1], got 240
+      old : int offset = 0;
+      want: (deleted)
+      got : int j = 0;
+  TabFolder (1->2) old 243: expected [243], got 202
+      old : for (int i=0; i<count; i++) {
+      want: for (int i=0; i<count; i++) {
+      got : for (int i=0; i<=count; i++) {
+  TabFolder (1->2) old 244: expected [244], got 203
+      old : if (i == index) {
+      want: if (i == index) continue;
+      got : if (i == index) {
+  TabFolder (1->2) old 246: expected [244], got -1
+      old : continue;
+      want: if (i == index) continue;
+      got : 
+  TabFolder (1->2) old 250: expected [-1], got 207
+      old : int length = OS.strlen (address [0]);
+      want: (deleted)
+      got : str [0] = OS.strdup (address [0]);
+  TabFolder (1->2) old 251: expected [246], got -1
+      old : int str = OS.malloc (length + 1);
+      want: str [0] = OS.strdup (address [0]);
+      got : 
+  asdf (1->2) old 9: expected [-1], got 7
+      old : integerthisthingisawesome x;
+      want: (deleted)
+      got : integerthisthingisawesomenotit y;

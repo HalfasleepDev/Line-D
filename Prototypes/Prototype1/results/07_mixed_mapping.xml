@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lineMapping oldFile="testdata/07_mixed/old.java" newFile="testdata/07_mixed/new.java" oldLines="23" newLines="24">
+  <summary unchanged="15" modified="2" moved="4" moved-modified="2" deleted="0" added="1"/>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="3" type="unchanged"/>
+  <line old="3" new="4" type="unchanged"/>
+  <line old="4" new="5" type="unchanged"/>
+  <line old="5" new="10" type="unchanged"/>
+  <line old="6" new="11" type="modified" score="0.762"/>
+  <line old="7" new="13" type="unchanged"/>
+  <line old="8" new="14" type="unchanged"/>
+  <line old="9" new="15" type="unchanged"/>
+  <line old="10" new="16" type="modified" score="0.623"/>
+  <line old="11" new="12" type="moved-modified" score="0.650"/>
+  <line old="12" new="18" type="unchanged"/>
+  <line old="13" new="19" type="unchanged"/>
+  <line old="14" new="20" type="unchanged"/>
+  <line old="15" new="21" type="unchanged"/>
+  <line old="16" new="22" type="unchanged"/>
+  <line old="17" new="17" type="moved-modified" score="0.625"/>
+  <line old="18" new="8" type="moved" score="0.945"/>
+  <line old="19" new="9" type="moved" score="0.949"/>
+  <line old="20" new="6" type="moved" score="0.913"/>
+  <line old="21" new="7" type="moved" score="0.907"/>
+  <line old="22" new="23" type="unchanged"/>
+  <line old="23" new="24" type="unchanged"/>
+  <added new="2"/>
+</lineMapping>

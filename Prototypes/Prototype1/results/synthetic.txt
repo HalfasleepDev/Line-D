@@ -1,0 +1,3 @@
+n=  1000  accuracy  99.6%  wrong 0  missed 3  false 1  | on changed lines only: 29/32 = 90.6%
+n=  5000  accuracy  99.7%  wrong 0  missed 12  false 2  | on changed lines only: 158/171 = 92.4%
+n= 20000  accuracy  99.8%  wrong 0  missed 36  false 7  | on changed lines only: 620/656 = 94.5%

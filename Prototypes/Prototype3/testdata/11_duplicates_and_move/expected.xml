@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Held-out. Repeated statements (count++), a method moved to the top and edited, and statements replaced by calls (count++ -> add(x): either a modification or a delete+add is accepted). -->
+<lineMapping heldOut="true">
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2" type="unchanged"/>
+  <line old="3" new="3" type="unchanged"/>
+  <line old="4" new="4"/>
+  <line old="5" new="10" type="unchanged"/>
+  <line old="6" new="11" type="modified"/>
+  <line old="7" new="12" type="unchanged"/>
+  <line old="8" new="13" type="unchanged"/>
+  <line old="9" new="14"/>
+  <line old="10" new="15" type="unchanged"/>
+  <line old="11" new="16|-1"/>
+  <line old="12" new="17|-1"/>
+  <line old="13" new="-1" type="deleted"/>
+  <line old="14" new="18" type="unchanged"/>
+  <line old="15" new="9|-1"/>
+  <line old="16" new="5" type="moved"/>
+  <line old="17" new="6" type="moved-modified"/>
+  <line old="18" new="7" type="moved"/>
+  <line old="19" new="8" type="moved"/>
+  <line old="20" new="19" type="unchanged"/>
+</lineMapping>

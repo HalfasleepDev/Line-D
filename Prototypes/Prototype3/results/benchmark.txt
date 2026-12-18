@@ -1,0 +1,21 @@
+corpus: ../Prototype1/src/main/java (684 lines)
+light n=  5000  SimHash K=12  accuracy  99.8%  step3   0.01s  Levenshtein         930  total   0.6s
+light n=  5000  all pairs K=0 accuracy  99.8%  step3   0.07s  Levenshtein       5,829  total   0.6s
+               SimHash agrees with all-pairs on 100.00% of lines
+light n= 20000  SimHash K=12  accuracy  99.7%  step3   0.02s  Levenshtein       3,290  total   1.7s
+light n= 20000  all pairs K=0 accuracy  99.7%  step3   0.21s  Levenshtein      91,963  total   1.9s
+               SimHash agrees with all-pairs on 100.00% of lines
+      memory test -Xmx1g: prototype2: OK in 2.2s
+      memory test -Xmx1g: prototype3: OK in 1.7s
+      memory test -Xmx512m: prototype2: FAILED (OutOfMemoryError)
+      memory test -Xmx512m: prototype3: OK in 1.8s
+      memory test -Xmx64m: prototype2: FAILED (OutOfMemoryError)
+      memory test -Xmx64m: prototype3: OK in 2.0s
+      memory test -Xmx48m: prototype2: FAILED (OutOfMemoryError)
+      memory test -Xmx48m: prototype3: OK in 2.6s
+heavy n=  5000  SimHash K=12  accuracy  84.2%  step3   0.10s  Levenshtein      27,189  total   0.8s
+heavy n=  5000  all pairs K=0 accuracy  84.3%  step3   3.42s  Levenshtein     981,055  total   4.1s
+               SimHash agrees with all-pairs on 99.80% of lines
+heavy n= 20000  SimHash K=12  accuracy  81.6%  step3   0.28s  Levenshtein      69,313  total   2.3s
+heavy n= 20000  all pairs K=0 accuracy  81.6%  step3  36.40s  Levenshtein  10,225,550  total  38.4s
+               SimHash agrees with all-pairs on 99.08% of lines

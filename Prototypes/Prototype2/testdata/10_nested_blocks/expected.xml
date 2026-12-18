@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Held-out. Nested blocks: a new else-if branch is inserted and an inner loop (with its brace) deleted. -->
+<lineMapping heldOut="true">
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2" type="unchanged"/>
+  <line old="3" new="3" type="unchanged"/>
+  <line old="4" new="4" type="unchanged"/>
+  <line old="5" new="5" type="unchanged"/>
+  <line old="6" new="6" type="unchanged"/>
+  <line old="7" new="9" type="unchanged"/>
+  <line old="8" new="-1" type="deleted"/>
+  <line old="9" new="-1" type="deleted"/>
+  <line old="10" new="-1" type="deleted"/>
+  <line old="11" new="10" type="unchanged"/>
+  <line old="12" new="11" type="unchanged"/>
+  <line old="13" new="12" type="unchanged"/>
+  <line old="14" new="13" type="unchanged"/>
+</lineMapping>

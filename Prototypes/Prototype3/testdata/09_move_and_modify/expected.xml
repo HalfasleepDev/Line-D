@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Constants reordered AND edited at the same time. Types of lines 2-5 left open (either block can be seen as the one that moved). -->
+<lineMapping>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="4"/>
+  <line old="3" new="5"/>
+  <line old="4" new="2"/>
+  <line old="5" new="3"/>
+  <line old="6" new="6" type="unchanged"/>
+  <line old="7" new="7" type="unchanged"/>
+  <line old="8" new="8" type="modified"/>
+  <line old="9" new="9" type="unchanged"/>
+  <line old="10" new="10" type="unchanged"/>
+</lineMapping>

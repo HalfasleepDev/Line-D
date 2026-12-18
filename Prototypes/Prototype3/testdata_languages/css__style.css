@@ -1,0 +1,7 @@
+/* diff colours */
+.modified {
+    color: #9a6700;
+}
+.added, .deleted > span {
+    font-weight: bold;
+}

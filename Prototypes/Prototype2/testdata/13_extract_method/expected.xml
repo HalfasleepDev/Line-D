@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Held-out. Extract-method refactoring: the loop moves into a new helper method and is replaced by a call. -->
+<lineMapping heldOut="true">
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2" type="unchanged"/>
+  <line old="3" new="11|3"/>
+  <line old="4" new="12" type="moved"/>
+  <line old="5" new="13" type="moved-modified"/>
+  <line old="6" new="14" type="moved"/>
+  <line old="7" new="4" type="modified"/>
+  <line old="8" new="5" type="unchanged"/>
+  <line old="9" new="6" type="unchanged"/>
+  <line old="10" new="7" type="unchanged"/>
+  <line old="11" new="8" type="unchanged"/>
+  <line old="12" new="19" type="unchanged"/>
+</lineMapping>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hard cases: line 3 is split in two (maps to the first part), line 7 is replaced by an unrelated line (deleted), lines 5 and 12 are heavily edited. -->
+<lineMapping>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2" type="unchanged"/>
+  <line old="3" new="3" type="modified"/>
+  <line old="4" new="5" type="unchanged"/>
+  <line old="5" new="6" type="modified"/>
+  <line old="6" new="7" type="unchanged"/>
+  <line old="7" new="-1" type="deleted"/>
+  <line old="8" new="9" type="unchanged"/>
+  <line old="9" new="10" type="unchanged"/>
+  <line old="10" new="11" type="unchanged"/>
+  <line old="11" new="12" type="unchanged"/>
+  <line old="12" new="13" type="modified"/>
+  <line old="13" new="14" type="unchanged"/>
+  <line old="14" new="15" type="unchanged"/>
+</lineMapping>

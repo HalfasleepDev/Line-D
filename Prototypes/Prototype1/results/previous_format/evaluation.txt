@@ -1,0 +1,27 @@
+Line-d prototype 1: no files given, running the test cases in testdata/
+
+case                    lines  mapping     type   wrong  missed   false
+01_identical               11   100.0%   100.0%       0       0       0
+02_addition                12    91.7%   100.0%       1       0       0
+03_deletion                19    89.5%    88.2%       0       1       1
+04_modification            17   100.0%   100.0%       0       0       0
+05_movement                14    85.7%    83.3%       2       0       0
+06_whitespace               9   100.0%   100.0%       0       0       0
+07_mixed                   23    82.6%    77.8%       3       0       1
+08_hard                    14    92.9%   100.0%       1       0       0
+09_move_and_modify         10   100.0%   100.0%       0       0       0
+TOTAL                     129    92.2%    92.9%       7       1       2
+
+Mismatches:
+  02_addition old 11: expected [17], got 23 (unchanged, score 1.00)  | }
+  03_deletion old 10: expected [9], got -1 (deleted, score 0.00)  | }
+  03_deletion old 14: expected [-1], got 9 (unchanged, score 1.00)  | }
+  05_movement old 9: expected [13], got 5 (moved, score 0.96)  | }
+  05_movement old 13: expected [5], got 13 (unchanged, score 1.00)  | }
+  07_mixed old 11: expected [17], got 12 (moved-modified, score 0.65)  | System.out.println(row);
+  07_mixed old 17: expected [-1], got 17 (moved-modified, score 0.62)  | System.out.println("End of report");
+  07_mixed old 18: expected [23], got 8 (moved, score 0.95)  | }
+  07_mixed old 22: expected [8], got 23 (unchanged, score 1.00)  | }
+  08_hard old 3: expected [3], got 4 (modified, score 0.69)  | String trimmed = input.trim(); int value = Integer.parseInt(trimmed);
+
+To map two files:  java -cp out Main <oldFile> <newFile> [output.xml]

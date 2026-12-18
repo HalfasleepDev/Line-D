@@ -1,0 +1,16 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Build output
+target/
+out/
+bin/
+
+# Compiled Java files
+*.class
+
+# Editors / OS
+.vscode/
+*.log
+.DS_Store

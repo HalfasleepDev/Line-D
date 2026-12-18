@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only movement: the shout method moves from the bottom to the top. -->
+<lineMapping>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2" type="unchanged"/>
+  <line old="3" new="7" type="unchanged"/>
+  <line old="4" new="8" type="unchanged"/>
+  <line old="5" new="9" type="unchanged"/>
+  <line old="6" new="10|6"/>
+  <line old="7" new="11" type="unchanged"/>
+  <line old="8" new="12" type="unchanged"/>
+  <line old="9" new="13" type="unchanged"/>
+  <line old="10" new="6|10"/>
+  <line old="11" new="3" type="moved"/>
+  <line old="12" new="4" type="moved"/>
+  <line old="13" new="5" type="moved"/>
+  <line old="14" new="14" type="unchanged"/>
+</lineMapping>

@@ -1,0 +1,29 @@
+  old   new  type            old text  =>  new text
+    1     1  unchanged       import java.util.List;
+    2     3  unchanged       
+    3     4  unchanged       public class ReportPrinter {
+    4     5  unchanged       
+    5    10  unchanged       public void printHeader(String title) {
+    6    11  modified        System.out.println("==== " + title + " ====");  =>  System.out.println("==== " + title....
+    7    13  unchanged       }
+    8    14  unchanged       
+    9    15  unchanged       public void printRows(List<String> rows) {
+   10    16  modified        for (String row : rows) {  =>  for (int i = 0; i < rows.size(); i++) {
+   11    12  moved-modified  System.out.println(row);  =>  System.out.println("Date: " + LocalDate.now());
+   12    18  unchanged       }
+   13    19  unchanged       }
+   14    20  unchanged       
+   15    21  unchanged       public void printFooter(int count) {
+   16    22  unchanged       System.out.println("Total rows: " + count);
+   17    17  moved-modified  System.out.println("End of report");  =>  System.out.println((i + 1) + ". " + rows.get(...
+   18     8  moved           }  =>  }
+   19     9  moved             =>  
+   20     6  moved           private String pad(String s, int width) {  =>  private String pad(String s, int width) {
+   21     7  moved           return String.format("%-" + width + "s", s);  =>  return String.format("%-" + width + "...
+   22    23  unchanged       }
+   23    24  unchanged       }
+    -     2  added           import java.time.LocalDate;
+
+Summary: {UNCHANGED=15, MODIFIED=2, MOVED=4, MOVED_MODIFIED=2, DELETED=0, ADDED=1}  (7.8 ms)
+
+XML written to results/07_mixed_mapping.xml

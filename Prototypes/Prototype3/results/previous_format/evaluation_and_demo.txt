@@ -1,0 +1,65 @@
+Line-d prototype 3: no files given, running the test cases in testdata/
+(* = held-out case; run 'java -cp out SelfTest' for the Hirschberg/SimHash/language checks)
+
+case                      lines  mapping     type   wrong  missed   false
+01_identical                 11   100.0%   100.0%       0       0       0
+02_addition                  12   100.0%   100.0%       0       0       0
+03_deletion                  19   100.0%   100.0%       0       0       0
+04_modification              17   100.0%   100.0%       0       0       0
+05_movement                  14    92.9%   100.0%       0       1       0
+06_whitespace                 9   100.0%   100.0%       0       0       0
+07_mixed                     23    95.7%   100.0%       0       1       0
+08_hard                      14   100.0%   100.0%       0       0       0
+09_move_and_modify           10   100.0%   100.0%       0       0       0
+10_nested_blocks *           14   100.0%   100.0%       0       0       0
+11_duplicates_and_move *     20   100.0%   100.0%       0       0       0
+12_allman_braces *           10   100.0%   100.0%       0       0       0
+13_extract_method *          12   100.0%   100.0%       0       0       0
+
+original cases              129    98.4%   100.0%       0       2       0
+held-out cases *             56   100.0%   100.0%       0       0       0
+TOTAL                       185    98.9%   100.0%       0       2       0
+
+Mismatches:
+  05_movement old 10: expected [6, 10], got -1 (deleted, deleted)  | 
+  07_mixed old 19: expected [9, 5], got -1 (deleted, deleted)  | 
+
+Demo: testdata/07_mixed
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+OLD  testdata/07_mixed/old.java                                           | NEW  testdata/07_mixed/new.java                                          
+  language: Java (extension)   legend:  ~ modified  > moved  * moved+modified  - deleted  + added  c comment-only
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+    1    import java.util.List;                                           |     1    import java.util.List;                                          
+                                                                          |     2 +  import java.time.LocalDate;                                     
+    2                                                                     |     3                                                                    
+    3    public class ReportPrinter {                                     |     4    public class ReportPrinter {                                    
+    4                                                                     |     5                                                                    
+   20 >      private String pad(String s, int width) {                    |     6 >      private String pad(String s, int width) {                   
+   21 >          return String.format("%-" + width + "s", s);             |     7 >          return String.format("%-" + width + "s", s);            
+   22 >      }                                                            |     8 >      }                                                           
+                                                                          |     9 +c                                                                 
+    5        public void printHeader(String title) {                      |    10        public void printHeader(String title) {                     
+    6 ~          System.out.println("==== " + title + " ====");           |    11 ~          System.out.println("==== " + title.toUpperCase() + " ...
+                                                                          |    12 +          System.out.println("Date: " + LocalDate.now());         
+    7        }                                                            |    13        }                                                           
+    8                                                                     |    14                                                                    
+    9        public void printRows(List<String> rows) {                   |    15        public void printRows(List<String> rows) {                  
+   10 ~          for (String row : rows) {                                |    16 ~          for (int i = 0; i < rows.size(); i++) {                 
+   11 ~              System.out.println(row);                             |    17 ~              System.out.println((i + 1) + ". " + rows.get(i));   
+   12            }                                                        |    18            }                                                       
+   13        }                                                            |    19        }                                                           
+   14                                                                     |    20                                                                    
+   15        public void printFooter(int count) {                         |    21        public void printFooter(int count) {                        
+   16            System.out.println("Total rows: " + count);              |    22            System.out.println("Total rows: " + count);             
+   17 -          System.out.println("End of report");                     |                                                                          
+   18        }                                                            |    23        }                                                           
+   19 -c                                                                  |                                                                          
+   23    }                                                                |    24    }                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+  15 unchanged   3 modified   3 moved   0 moved+modified   2 deleted   3 added  
+  Java (extension); compared in 3.1 ms (23 + 24 lines)
+  steps:  prepare 0.0 ms  1 anchors (Hirschberg LCS) 0.0 ms  2 gap-local matching 0.6 ms  3 global matching (SimHash shortlist) 0.3 ms  4 braces and blank lines 0.0 ms  5 classify 0.0 ms
+  Levenshtein computations: 25; lines matched per step: {1-anchor=6, 4-gap=5, 4-owner=5, 2-gap=3, 3-global=2}
+
+To compare two files:  java -cp out Main <oldFile> <newFile> [output.xml] [--no-color] [--stats]

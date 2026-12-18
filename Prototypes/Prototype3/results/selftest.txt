@@ -1,0 +1,6 @@
+1. Hirschberg vs full table: 3000 random cases, same LCS length in all, identical pairs in 57.6%
+2. LCS of 20,000 x 19,004 lines: length 18,034 in 1.23 s; heap grew ~26 MB (a full table needs 1,450 MB)
+3. Comment scanner: 7/7 tricky cases correct
+4. Language detection on 21 samples: 21 correct using the file name, 21 correct from content alone
+
+ALL SELF-TESTS PASSED

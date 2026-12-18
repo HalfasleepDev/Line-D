@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only additions: an import, a method in the middle, a method at the end. -->
+<lineMapping>
+  <line old="1" new="1" type="unchanged"/>
+  <line old="2" new="2|4"/>
+  <line old="3" new="5" type="unchanged"/>
+  <line old="4" new="6"/>
+  <line old="5" new="7" type="unchanged"/>
+  <line old="6" new="8" type="unchanged"/>
+  <line old="7" new="9" type="unchanged"/>
+  <line old="8" new="10|14"/>
+  <line old="9" new="15" type="unchanged"/>
+  <line old="10" new="16" type="unchanged"/>
+  <line old="11" new="17" type="unchanged"/>
+  <line old="12" new="24" type="unchanged"/>
+</lineMapping>

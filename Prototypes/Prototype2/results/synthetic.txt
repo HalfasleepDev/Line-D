@@ -1,0 +1,7 @@
+corpus: ../Prototype1/src/main/java (684 lines)
+n=  1000  prototype1  accuracy  99.6%  changed-only 29/32 =  90.6%  wrong   0  missed   3  false   1  total run   0.3s
+n=  1000  prototype2  accuracy  99.8%  changed-only 30/32 =  93.8%  wrong   0  missed   2  false   0  total run   0.3s
+n=  5000  prototype1  accuracy  99.7%  changed-only 158/171 =  92.4%  wrong   0  missed  12  false   2  total run   0.6s
+n=  5000  prototype2  accuracy  99.7%  changed-only 157/171 =  91.8%  wrong   0  missed  14  false   0  total run   0.6s
+n= 20000  prototype1  accuracy  99.8%  changed-only 620/656 =  94.5%  wrong   0  missed  36  false   7  total run   3.8s
+n= 20000  prototype2  accuracy  99.8%  changed-only 622/656 =  94.8%  wrong   0  missed  34  false   0  total run   2.1s
