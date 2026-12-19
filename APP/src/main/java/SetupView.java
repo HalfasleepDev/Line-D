@@ -1,4 +1,4 @@
-// SetupView.java (The setup page from concept 3: your name, folder to track, files to track)
+// SetupView.java (setup page from concept 3: user name, folder to track, files to track)
 // A folder that already has a .line-d history starts with its tracked files ticked
 
 import java.io.IOException;               // file errors

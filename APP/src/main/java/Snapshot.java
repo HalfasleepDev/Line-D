@@ -1,5 +1,6 @@
 // Snapshot.java (Screenshot mode for the report and UI checks)
 // Usage: java ... -Dlined.snapshot=shot.png [-Dlined.snapshot.delay=2500] -cp out LinedApp
+// AI assistance
 
 import java.awt.image.BufferedImage;       // pixels for ImageIO
 import java.io.File;                       // output file

@@ -3,13 +3,13 @@
 
 // One style per ChangeType
 public enum ChangeStyle {
-    // Type                       marker  ansi          hex (text)  hex (background)  label
-    UNCHANGED(ChangeType.UNCHANGED,         ' ',    "",           "#1F2937",  "#FFFFFF",        "unchanged"),   // No colour
-    MODIFIED(ChangeType.MODIFIED,           '~',    "\u001B[33m", "#9A6700",  "#FFF8C5",        "modified"),   // Yellow
-    MOVED(ChangeType.MOVED,                 '>',    "\u001B[36m", "#00838F",  "#DDF4F7",        "moved"),   // Cyan
-    MOVED_MODIFIED(ChangeType.MOVED_MODIFIED, '*',  "\u001B[35m", "#8E24AA",  "#F3E5F5",        "moved+modified"),   // Magenta
-    DELETED(ChangeType.DELETED,             '-',    "\u001B[31m", "#C62828",  "#FFEBE9",        "deleted"),   // Red
-    ADDED(ChangeType.ADDED,                 '+',    "\u001B[32m", "#2E7D32",  "#E6FFEC",        "added");   // Green
+    // Type                                  |  marker |    ansi     |   hex (text) | hex (background)  |   label
+    UNCHANGED(ChangeType.UNCHANGED,             ' ',    "",           "#1F2937",    "#FFFFFF",        "unchanged"),   // No colour
+    MODIFIED(ChangeType.MODIFIED,               '~',    "\u001B[33m", "#9A6700",    "#FFF8C5",        "modified"),   // Yellow
+    MOVED(ChangeType.MOVED,                     '>',    "\u001B[36m", "#00838F",    "#DDF4F7",        "moved"),   // Cyan
+    MOVED_MODIFIED(ChangeType.MOVED_MODIFIED,   '*',    "\u001B[35m", "#8E24AA",    "#F3E5F5",        "moved+modified"),   // Magenta
+    DELETED(ChangeType.DELETED,                 '-',    "\u001B[31m", "#C62828",    "#FFEBE9",        "deleted"),   // Red
+    ADDED(ChangeType.ADDED,                     '+',    "\u001B[32m", "#2E7D32",    "#E6FFEC",        "added");   // Green
 
     public static final String ANSI_RESET = "\u001B[0m";   // Back to normal colour
     public static final String ANSI_DIM = "\u001B[2m";     // Notes (split/merge)

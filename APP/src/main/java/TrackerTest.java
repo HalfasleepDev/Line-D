@@ -1,6 +1,6 @@
 // TrackerTest.java (Checks profile, history and folder watching without the UI)
 // Usage: java -cp out TrackerTest   (uses temporary folders, exits 1 on any failure)
-
+// AI assistance with test data
 import java.nio.charset.StandardCharsets;           // UTF-8 writes
 import java.nio.file.Files;                         // file helpers
 import java.nio.file.Path;                          // file locations

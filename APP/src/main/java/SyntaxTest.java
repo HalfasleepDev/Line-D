@@ -1,6 +1,6 @@
 // SyntaxTest.java (Checks SyntaxHighlighter on small samples, no UI)
 // Usage: java -cp out SyntaxTest   (exits 1 on any failure)
-
+// AI assistance with test data
 import java.util.List;   // line lists
 
 // Developer tool

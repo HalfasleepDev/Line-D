@@ -26,7 +26,7 @@ public final class LinedApp extends Application {
         launch(args);
     }
 
-    // JavaFX is ready
+    // JavaFX is ready (Ignore errors, still works)
     @Override public void start(Stage stage) {
         this.stage = stage;
         profile = Profile.load();

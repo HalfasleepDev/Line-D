@@ -1,6 +1,6 @@
 /* line-d.css - colours and control styles from UI concept 3 (neutral, high contrast).
    One accent (off-white) for actions and status; green/red only for added/removed lines. */
-
+/* AI assistance with CSS code*/
 .root {
     -c-bg: #11110e;            /* editor background */
     -c-surface: #191816;       /* bars, sidebar, cards */

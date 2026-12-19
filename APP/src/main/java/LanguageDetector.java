@@ -48,7 +48,7 @@ public final class LanguageDetector {
     private static void p(Language l, String regex, int weight) {
         PATTERNS.add(new Object[]{l, Pattern.compile(regex), weight});
     }
-    static {   // The pattern table
+    static {   // The pattern table (Assistance with AI)
         p(Language.JAVA, "^\\s*package\\s+[\\w.]+;", 4);
         p(Language.JAVA, "^\\s*import\\s+java[x]?\\.", 5);
         p(Language.JAVA, "\\bSystem\\.(out|err)\\.print", 4);

@@ -1,6 +1,6 @@
 // DemoData.java (Builds a demo folder with the history shown in UI concept 3)
 // Usage: java -cp out DemoData ~/line-d-demo   (names are the concept's placeholders, not real users)
-
+// AI assistance with test data
 import java.nio.charset.StandardCharsets;   // UTF-8
 import java.nio.file.Files;                 // file helpers
 import java.nio.file.Path;                  // folder paths
