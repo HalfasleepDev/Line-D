@@ -8,4 +8,8 @@
 ## Group Members
 | Name | Github username |
 | --- | --- |
-| `Gregory Eloi` | `@HalfasleepDev`|
+| `Gregory Eloi` | `@HalfasleepDev` |
+| `Kaitlyn Carbonaro` | `@hoadi` |
+| `Tanner Beausoleil` | `` |
+| `Lucas Hoogstra` | `` |
+| `Jack Hatch` | `@Hatchet09` |
