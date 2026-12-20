@@ -12,4 +12,4 @@
 | `Kaitlyn Carbonaro` | `@hoadi` |
 | `Tanner Beausoleil` | `` |
 | `Lucas Hoogstra` | `` |
-| `Jack Hatch` | `` |
+| `Jack Hatch` | `@Hatchet09` |
