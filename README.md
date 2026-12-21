@@ -66,7 +66,12 @@ Tick **Hide comment-only changes** in the status bar to hide edits that only tou
 Every saved version is kept in the tracked folder's history. **Export XML…** in the compare header writes the current line mapping to an XML file.
  
 ![History and export](docs/gifs/history-export.gif)
- 
+
+### Identification of Bug-Introducing Changes
+To use the Bug Analyser, select the version just before the fix; the latest version is treated as the fixed one. Then click **Bug analyser**. It is available only when the two versions are next to each other in the history.
+
+![Bug Analyser](docs/gifs/bug-analyser.gif)
+
 ---
 
 ## Requirements
