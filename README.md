@@ -10,7 +10,7 @@
 | `Gregory Eloi` | `@HalfasleepDev` |
 | `Kaitlyn Carbonaro` | `@hoadi` |
 | `Tanner Beausoleil` | `` |
-| `Lucas Hoogstra` | `` |
+| `Lucas Hoogstra` | `@LucasH-uwin` |
 | `Jack Hatch` | `@Hatchet09` |
 ---
 
