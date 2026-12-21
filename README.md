@@ -9,9 +9,12 @@
 | --- | --- |
 | `Gregory Eloi` | `@HalfasleepDev` |
 | `Kaitlyn Carbonaro` | `@hoadi` |
-| `Tanner Beausoleil` | `` |
+| `Tanner Beausoleil` | `SomeRando9843` |
 | `Lucas Hoogstra` | `@LucasH-uwin` |
 | `Jack Hatch` | `@Hatchet09` |
+
+[Powerpoint Introduction](docs/powerpoint/Introductions.pptx)
+
 ---
 
 Line-D is a line-level diff tool that tracks **where each line went** between two versions of a file. It finds lines that were moved, edited, split into several lines or merged into one, and it can tell a code change apart from a comment-only edit. 
