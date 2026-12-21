@@ -17,6 +17,7 @@ import javafx.collections.FXCollections;        // observable lists
 import javafx.geometry.Orientation;             // scroll bar direction
 import javafx.geometry.Pos;                     // alignment
 import javafx.scene.Node;                       // any node
+import javafx.scene.control.Alert;              // analysis results
 import javafx.scene.control.Button;             // buttons
 import javafx.scene.control.CheckBox;           // Files tab ticks
 import javafx.scene.control.ComboBox;           // version picker
@@ -80,6 +81,7 @@ final class MainView {
     private final StackPane editorBody = new StackPane();                                       // Panes or a message
     private final Label emptyMessage = Ui.label("", "empty-state");                             // Shown instead of panes
     private final Button exportButton = new Button("Export XML…");                              // Save the line mapping
+    private final Button bugOriginButton = new Button("Bug analyser");                          // Trace possible bug-fix sources
     private final CheckBox hideCosmeticBox = new CheckBox("Hide comment-only changes");         // View option
 
     // Status bar
@@ -249,7 +251,10 @@ final class MainView {
         exportButton.setOnAction(e -> exportXml());
         exportButton.setDisable(true);   // Until a comparison is shown
         Tooltip.install(exportButton, new Tooltip("Save the line mapping of these two versions as XML"));
-        HBox right = new HBox(12, latestBox, Ui.spacer(), exportButton);   // Latest side, export at the end
+        bugOriginButton.setOnAction(e -> analyzeBugOrigin());
+        bugOriginButton.setDisable(true);
+        Tooltip.install(bugOriginButton, new Tooltip("Compare these versions as a bug fix and trace changed lines through earlier versions"));
+        HBox right = new HBox(8, latestBox, Ui.spacer(), bugOriginButton, exportButton);   // Latest side and tools
         right.getStyleClass().add("compare-cell");
         for (HBox cell : List.of(left, right)) {
             cell.setAlignment(Pos.CENTER_LEFT);
@@ -478,6 +483,7 @@ final class MainView {
     // Start a comparison for the active file
     private void compare() {
         int gen = ++generation;   // This request's number
+        bugOriginButton.setDisable(true);
         TrackedFile f = active;
         Version latest = f == null ? null : store.latest(f);
         if (f == null) { showMessage(openTabs.isEmpty() && store.activeFiles().isEmpty()
@@ -519,6 +525,8 @@ final class MainView {
     private void show(DiffSession s, Version latest) {
         session = s; allRows = s.rows();
         clearPickState();   // a new comparison: nothing picked
+        bugOriginButton.setDisable(shownOlder == null || shownLatest == null
+                || shownLatest.number() != shownOlder.number() + 1);
         if (allRows.isEmpty()) { showMessage(latest.number() == 1 ? "This file is empty." : "Both versions are empty."); return; }
         emptyMessage.setVisible(false); diffList.setVisible(true);
         exportButton.setDisable(false);
@@ -542,6 +550,7 @@ final class MainView {
     // Message instead of panes
     private void showMessage(String text) {
         session = null; summary = null; currentBlock = -1;
+        bugOriginButton.setDisable(true);
         allRows = List.of(); clearPickState();   // No rows, nothing picked
         exportButton.setDisable(true);
         diffList.getItems().clear();
@@ -750,6 +759,77 @@ final class MainView {
     String exportName() {
         String base = active.fileName().replaceAll("\\.[^.]*$", "");   // "HelloWorld"
         return base + "_" + label(shownOlder).replace("the empty file", "empty") + "-" + shownLatest.label() + ".xml";   // "HelloWorld_v4-v5.xml"
+    }
+
+    // Analyze the selected adjacent pair as a bug fix.
+    private void analyzeBugOrigin() {
+        if (active == null || shownOlder == null || shownLatest == null
+                || shownLatest.number() != shownOlder.number() + 1) {
+            notice("Select the version immediately before the fix.", true);
+            return;
+        }
+        TrackedFile file = active;
+        int fixVersion = shownLatest.number();
+        int gen = generation;
+        bugOriginButton.setDisable(true);
+        diffWorker.execute(() -> {
+            try {
+                List<Version> versions = store.versions(file);
+                List<List<String>> history = new ArrayList<>(fixVersion);
+                for (int i = 1; i <= fixVersion; i++) {
+                    history.add(TextFiles.lines(store.content(file, i)));
+                }
+                BugOriginAnalyzer.Analysis analysis = BugOriginAnalyzer.analyze(file.relPath(), history, versions, fixVersion);
+                Platform.runLater(() -> {
+                    if (gen != generation || active == null || !active.id().equals(file.id())) return;
+                    bugOriginButton.setDisable(false);
+                    showBugOriginResults(analysis);
+                });
+            } catch (IOException | RuntimeException e) {
+                Platform.runLater(() -> {
+                    if (gen != generation) return;
+                    bugOriginButton.setDisable(false);
+                    notice("Could not run Bug analyser: " + e.getMessage(), true);
+                });
+            }
+        });
+    }
+
+    // Show candidate revisions; these are leads for review, not proof of causation.
+    private void showBugOriginResults(BugOriginAnalyzer.Analysis analysis) {
+        StringBuilder text = new StringBuilder();
+        if (analysis.findings().isEmpty()) {
+            text.append("No removed or changed code lines were found in the selected fix.");
+        } else {
+            int shown = Math.min(20, analysis.findings().size());
+            for (int i = 0; i < shown; i++) {
+                BugOriginAnalyzer.Finding finding = analysis.findings().get(i);
+                if (i > 0) text.append("\n\n");
+                text.append("Fixed line ").append(finding.fixedLine()).append(" → ");
+                if (finding.baseline()) {
+                    text.append("already present in v1; earlier history is unavailable");
+                } else {
+                    text.append("possible source: v").append(finding.introducedVersion())
+                            .append(", line ").append(finding.introducedLine())
+                            .append(" (recorded by ").append(finding.author()).append(")");
+                }
+                if (!finding.text().isBlank()) text.append("\n    ").append(finding.text().strip());
+            }
+            if (analysis.findings().size() > shown) {
+                text.append("\n\n…and ").append(analysis.findings().size() - shown).append(" more changed lines.");
+            }
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Bug analyser");
+        alert.setHeaderText("Bug fix candidates: v" + analysis.buggyVersion() + " → v" + analysis.fixVersion());
+        alert.setContentText(text.toString());
+        alert.setGraphic(null);
+        alert.getDialogPane().getStyleClass().add("lined-dialog");
+        alert.getDialogPane().getStylesheets().add(MainView.class.getResource("line-d.css").toExternalForm());
+        alert.getDialogPane().setStyle("-fx-font-family: \"" + Ui.sans + "\";");
+        alert.getDialogPane().setMinWidth(520);
+        if (root.getScene() != null) alert.initOwner(root.getScene().getWindow());
+        alert.show();
     }
 
     // Write the mapping (all rows, hidden or not)

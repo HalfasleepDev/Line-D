@@ -32,6 +32,28 @@
 .icon-dark { -fx-stroke: -c-bg; }
 .vdiv { -fx-background-color: -c-strong; }
 
+/* ---- app-themed dialogs ---- */
+.dialog-pane.lined-dialog {
+    -c-bg: #11110e;
+    -c-surface: #191816;
+    -c-raised: #21201c;
+    -c-border: #2a2824;
+    -c-strong: #67635a;
+    -c-text: #eeece6;
+    -c-muted: #8f8b80;
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-text;
+}
+.dialog-pane.lined-dialog > .header-panel,
+.dialog-pane.lined-dialog > .content,
+.dialog-pane.lined-dialog > .button-bar { -fx-background-color: -c-surface; }
+.dialog-pane.lined-dialog > .header-panel .label,
+.dialog-pane.lined-dialog > .content.label { -fx-text-fill: -c-text; }
+.dialog-pane.lined-dialog .button { -fx-background-color: -c-raised; -fx-border-color: -c-strong; -fx-text-fill: -c-text; }
+.dialog-pane.lined-dialog .button:hover { -fx-background-color: #2a2924; }
+
 /* ---- bars ---- */
 .top-bar { -fx-background-color: -c-surface; -fx-border-color: -c-border; -fx-border-width: 0 0 1 0; -fx-padding: 0 16 0 16; }
 .logo { -fx-background-color: -c-action; -fx-background-radius: 6; }
