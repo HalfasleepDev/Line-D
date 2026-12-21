@@ -9,7 +9,7 @@
 | --- | --- |
 | `Gregory Eloi` | `@HalfasleepDev` |
 | `Kaitlyn Carbonaro` | `@hoadi` |
-| `Tanner Beausoleil` | `SomeRando9843` |
+| `Tanner Beausoleil` | `@SomeRando9843` |
 | `Lucas Hoogstra` | `@LucasH-uwin` |
 | `Jack Hatch` | `@Hatchet09` |
 
@@ -200,7 +200,7 @@ Prototype3 gives exactly the same answers as Prototype2 on both datasets. It is 
 ## Roadmap
  
 - Rename detection in the app
-- Bug-introducing-change analysis (SZZ) that skips `cosmetic` edits
+- Bug analyser for tracing possible bug-fix sources
 - A test set built from real commits, for tuning weights and thresholds
 - LSH banding for the SimHash shortlist
 -->
