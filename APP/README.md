@@ -58,6 +58,18 @@ Saves the line mapping of the two versions on screen with Prototype 3's XML writ
 
 Both panes are coloured by `SyntaxHighlighter`, using the language Prototype 3 detects (the 19 languages in `Language`) and the same comment and string rules as `CommentScanner`, so `"http://x"` inside a string is not treated as a comment and a `/* ... */` comment is coloured on every line it covers. It colours keywords (from `Language.keywords`; SQL ignores case), type names (`String`, `HelloWorld`), strings, numbers, comments, annotations and decorators (`@Override`), HTML/XML tags and attributes, JSON keys, CSS properties and colours, and Markdown headings and `code`. Plain text is not coloured. The colours (lavender, blue, sand, pink, grey italic) stay clear of the diff's green and red so changes still stand out.
 
+### Bug analyser (bonus)
+
+The Bug analyser looks at a change made to fix a bug and traces the affected code through earlier saved versions. To use it, select the version just before the fix; the latest version is treated as the fixed one. Then click **Bug analyser**. It is available only when the two versions are next to each other in the history.
+
+For each code line removed or changed by the fix, the Bug analyser checks earlier versions to find where that line was added or changed. It reports that version and line as a possible source, along with Line-d's saved author name and the line text. If the code was already present in v1, it reports that earlier history is unavailable instead of guessing.
+
+**Example.** v1 contains `return value + 1;`; v2 changes it to `return value - 1;`; v3 adds a comment; and v4 restores `return value + 1;`. Comparing v3 with v4 should report v2 as a possible source.
+
+**Evaluation.** `BugOriginTest` checks three example histories: finding v2 despite an intervening comment change, not blaming a later version when the bug is already present in v1, and ignoring a comment-only fix. All three checks pass. These small, controlled examples confirm the expected behavior, but do not show how accurate the Bug analyser is on real projects. That would require testing it against real bug fixes with known causes.
+
+**Limitations.** A person must identify the bug fix, and the compared versions must be adjacent. The Bug analyser considers changed or removed code in one file; it can miss fixes that only add code or involve several files. It relies on line matching, which can make mistakes. If the saved history starts after the bug was introduced, it cannot identify the original change. The displayed author is the name saved by Line-d on that computer, not a verified source-control author. Treat results as clues to review, not proof.
+
 ## Files
 
 | File | Role |
@@ -72,13 +84,15 @@ Both panes are coloured by `SyntaxHighlighter`, using the language Prototype 3 d
 | `FolderScanner`, `TextFiles` | Which files can be tracked; reading, hashing, line splitting |
 | `ChangeSummary` | +/− counts, change blocks, changed lines, red/green per side |
 | `SyntaxHighlighter`, `CodeLine` | Coloured spans per line; drawing one coloured line in a pane |
-| `TrackerTest`, `SyntaxTest`, `DemoData`, `Snapshot` | Developer tools |
+| `BugOriginAnalyzer` | Core implementation used by the Bug analyser |
+| `TrackerTest`, `SyntaxTest`, `BugOriginTest`, `DemoData`, `Snapshot` | Developer tools |
 | `DiffSession`, `DiffRows`, `DiffRow`, `LineMapper`, `LcsDiff`, `SimHash`, `Similarity`, `SourceFile`, `Language`, `LanguageDetector`, `CommentScanner`, `LineKind`, `Mapping`, `ChangeType`, `ChangeStyle`, `ProgressListener`, `XmlIO` | Prototype 3 engine, copied unchanged |
 
 ## Tools
 ```sh
 java -cp out TrackerTest                 # 20 checks of profile, history and folder watching (no UI)
 java -cp out SyntaxTest                  # 19 checks of syntax highlighting (Java, Python, XML, JSON, SQL, CSS, plain text)
+java -cp out BugOriginTest               # 3 synthetic checks of the Bug analyser
 java -cp out DemoData ~/line-d-demo      # demo folder: the concept's HelloWorld history (3 authors, 5 versions),
                                          # and Utils.java v3 with comment-only edits to try the hide option
 java ... -Dlined.home=/tmp/test-profile -cp out LinedApp                  # use a test profile instead of ~/.line-d
