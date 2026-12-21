@@ -7,7 +7,6 @@ import java.util.LinkedHashSet;   // ordered keyword sets
 import java.util.List;            // list interface
 import java.util.Set;             // set interface
 
-// One value per language (Assistance From AI)
 public enum Language {
     // Name          line   block   block  quotes  extensions                         keywords (abridged)
     JAVA("Java", "//", "/*", "*/", "\"'", "java",   // Java

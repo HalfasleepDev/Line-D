@@ -10,7 +10,6 @@
 # Default corpus: ../Prototype1/src/main/java if present (plain code), else src/main/java.
 import glob, os, random, re, subprocess, sys, time, xml.etree.ElementTree as ET
 
-# AI assist
 args = sys.argv[1:]
 corpus = "../Prototype1/src/main/java" if os.path.isdir("../Prototype1/src/main/java") else "src/main/java"
 if args[:1] == ["--corpus"]:

@@ -1,6 +1,6 @@
 // MainView.java (The diff screen from concept 3: top bar, History/Files sidebar, tabs, panes, status bar)
 // Click a line to highlight its partner; Export XML saves the mapping; comment-only changes can be hidden
-// AI assisted
+
 import java.io.IOException;                     // file errors
 import java.util.ArrayList;                     // growable lists
 import java.util.Collections;                   // reversing

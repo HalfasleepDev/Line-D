@@ -76,7 +76,6 @@ Both panes are coloured by `SyntaxHighlighter`, using the language Prototype 3 d
 | `DiffSession`, `DiffRows`, `DiffRow`, `LineMapper`, `LcsDiff`, `SimHash`, `Similarity`, `SourceFile`, `Language`, `LanguageDetector`, `CommentScanner`, `LineKind`, `Mapping`, `ChangeType`, `ChangeStyle`, `ProgressListener`, `XmlIO` | Prototype 3 engine, copied unchanged |
 
 ## Tools
-*(Assistance From AI)*
 ```sh
 java -cp out TrackerTest                 # 20 checks of profile, history and folder watching (no UI)
 java -cp out SyntaxTest                  # 19 checks of syntax highlighting (Java, Python, XML, JSON, SQL, CSS, plain text)

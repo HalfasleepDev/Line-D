@@ -1,6 +1,5 @@
 # Synthetic large-file test: start from real Java lines, apply ~5% random edits while tracking where every line came from, then score Line-d's XML against that truth.
 
-# AI assist
 import random, glob, re, subprocess, sys, xml.etree.ElementTree as ET
 random.seed(7)
 src=[]
