@@ -13,7 +13,7 @@
 | `Lucas Hoogstra` | `@LucasH-uwin` |
 | `Jack Hatch` | `@Hatchet09` |
 
-[Powerpoint Introduction] 
+[Powerpoint Introduction] (docs/powerpoint/Introductions.pptx)
 https://uwin365-my.sharepoint.com/:p:/g/personal/hoogstrl_uwindsor_ca/cQpG3Hm7jyUyT5O5P71MPQCDEgUD7URoy-s5HSIQ2SI2zHZFag
 
 ---
